@@ -1,0 +1,628 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#080810"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="◉ AUDIOBOOST"
+            android:textColor="#e02d6f"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="v5  NATIVE DSP (Oboe + C++)"
+            android:textColor="#00d4aa"
+            android:textSize="14sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Start/Stop -->
+        <Button
+            android:id="@+id/btn_start"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="▶  START"
+            android:textColor="#ffffff"
+            android:backgroundTint="#e02d6f"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace" />
+
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ready"
+            android:textColor="#404058"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:layout_marginBottom="16dp" />
+
+        <!-- DSP Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="  PROCESARE DSP"
+            android:textColor="#00d4aa"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="#10101e"
+            android:padding="6dp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Bass -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="BASS"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_bass"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#f0c040"
+                android:thumbTint="#f0c040" />
+            <TextView
+                android:id="@+id/tv_bass"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Treble -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="TREBLE"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_treble"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#f0c040"
+                android:thumbTint="#f0c040" />
+            <TextView
+                android:id="@+id/tv_treble"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Presence -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="PREZENȚĂ"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_presence"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#f0c040"
+                android:thumbTint="#f0c040" />
+            <TextView
+                android:id="@+id/tv_presence"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Exciter -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="EXCITER"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_exciter"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#00d4aa"
+                android:thumbTint="#00d4aa" />
+            <TextView
+                android:id="@+id/tv_exciter"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Compressor Threshold -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="PRAG COMP"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_comp_thresh"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#e02d6f"
+                android:thumbTint="#e02d6f" />
+            <TextView
+                android:id="@+id/tv_comp_thresh"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Ratio -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="RATIO"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_comp_ratio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#e02d6f"
+                android:thumbTint="#e02d6f" />
+            <TextView
+                android:id="@+id/tv_comp_ratio"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Makeup -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="MAKEUP"
+                android:textColor="#00ff88"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_makeup"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#00ff88"
+                android:thumbTint="#00ff88" />
+            <TextView
+                android:id="@+id/tv_makeup"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Stereo Width -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="ST WIDTH"
+                android:textColor="#5599ff"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_stereo_width"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#5599ff"
+                android:thumbTint="#5599ff" />
+            <TextView
+                android:id="@+id/tv_stereo_width"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Haas Delay -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="HAAS"
+                android:textColor="#5599ff"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_haas"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#5599ff"
+                android:thumbTint="#5599ff" />
+            <TextView
+                android:id="@+id/tv_haas"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- De-esser -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="DE-ESSER"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_deesser"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#00d4aa"
+                android:thumbTint="#00d4aa" />
+            <TextView
+                android:id="@+id/tv_deesser"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- HF Upscale -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="HF AIR"
+                android:textColor="#00d4aa"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_upscale"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#00d4aa"
+                android:thumbTint="#00d4aa" />
+            <TextView
+                android:id="@+id/tv_upscale"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Ambience + 3D Section -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="  AMBIENCE + 3D SURROUND"
+            android:textColor="#5599ff"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="#10101e"
+            android:padding="6dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Ambience -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="AMBIENCE"
+                android:textColor="#5599ff"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_ambience"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#5599ff"
+                android:thumbTint="#5599ff" />
+            <TextView
+                android:id="@+id/tv_ambience"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Room Size -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="ROOM SIZE"
+                android:textColor="#5599ff"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_room_size"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#5599ff"
+                android:thumbTint="#5599ff" />
+            <TextView
+                android:id="@+id/tv_room_size"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Surround -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="SURROUND"
+                android:textColor="#5599ff"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_surround"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#5599ff"
+                android:thumbTint="#5599ff" />
+            <TextView
+                android:id="@+id/tv_surround"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Output Volume -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#10101e"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="VOL OUT"
+                android:textColor="#00ff88"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_output"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#00ff88"
+                android:thumbTint="#00ff88" />
+            <TextView
+                android:id="@+id/tv_output"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#e02d6f"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+        <!-- Master Volume -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="#1a1a00"
+            android:padding="8dp"
+            android:layout_marginTop="8dp">
+            <TextView
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:text="🔊 MASTER"
+                android:textColor="#f0c040"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace" />
+            <SeekBar
+                android:id="@+id/sl_master"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:progressTint="#f0c040"
+                android:thumbTint="#f0c040" />
+            <TextView
+                android:id="@+id/tv_master"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:textColor="#f0c040"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:fontFamily="monospace"
+                android:gravity="end" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.AudioBoost" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#e02d6f</item>
+        <item name="colorPrimaryVariant">#a0203f</item>
+        <item name="colorOnPrimary">#ffffff</item>
+        <item name="colorSecondary">#00d4aa</item>
+        <item name="android:statusBarColor">#080810</item>
+        <item name="android:navigationBarColor">#080810</item>
+        <item name="android:windowBackground">#080810</item>
+    </style>
+</resources>
